@@ -242,12 +242,12 @@
           <string>read_out1</string>
         </entry>
         <entry>
-          <string>intFormat</string>
-          <intFormat>hex</intFormat>
-        </entry>
-        <entry>
           <string>Bits</string>
           <int>32</int>
+        </entry>
+        <entry>
+          <string>intFormat</string>
+          <intFormat>hex</intFormat>
         </entry>
       </elementAttributes>
       <pos x="2120" y="620"/>
@@ -274,12 +274,12 @@
       <elementName>Multiplexer</elementName>
       <elementAttributes>
         <entry>
-          <string>Bits</string>
-          <int>32</int>
-        </entry>
-        <entry>
           <string>Selector Bits</string>
           <int>5</int>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>32</int>
         </entry>
       </elementAttributes>
       <pos x="1600" y="300"/>
@@ -591,16 +591,6 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
-          <string>x27</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1600" y="840"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tunnel</elementName>
-      <elementAttributes>
-        <entry>
-          <string>NetName</string>
           <string>x28</string>
         </entry>
       </elementAttributes>
@@ -615,16 +605,6 @@
         </entry>
       </elementAttributes>
       <pos x="1600" y="880"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tunnel</elementName>
-      <elementAttributes>
-        <entry>
-          <string>NetName</string>
-          <string>x30</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1600" y="900"/>
     </visualElement>
     <visualElement>
       <elementName>Tunnel</elementName>
@@ -2403,16 +2383,6 @@
       <pos x="740" y="1820"/>
     </visualElement>
     <visualElement>
-      <elementName>Tunnel</elementName>
-      <elementAttributes>
-        <entry>
-          <string>NetName</string>
-          <string>x27</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1060" y="1780"/>
-    </visualElement>
-    <visualElement>
       <elementName>register_32bit_v2.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1860"/>
@@ -2587,16 +2557,6 @@
         </entry>
       </elementAttributes>
       <pos x="740" y="2120"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tunnel</elementName>
-      <elementAttributes>
-        <entry>
-          <string>NetName</string>
-          <string>x30</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1060" y="2080"/>
     </visualElement>
     <visualElement>
       <elementName>Tunnel</elementName>
@@ -2793,16 +2753,6 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
-          <string>x27</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1600" y="1520"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Tunnel</elementName>
-      <elementAttributes>
-        <entry>
-          <string>NetName</string>
           <string>x28</string>
         </entry>
       </elementAttributes>
@@ -2823,6 +2773,46 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
+          <string>x16</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1600" y="1300"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>x27</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1600" y="840"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>x30</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1600" y="900"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>x27</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1600" y="1520"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
           <string>x30</string>
         </entry>
       </elementAttributes>
@@ -2833,10 +2823,64 @@
       <elementAttributes>
         <entry>
           <string>NetName</string>
-          <string>x16</string>
+          <string>x27</string>
         </entry>
       </elementAttributes>
-      <pos x="1600" y="1300"/>
+      <pos x="1060" y="1780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Tunnel</elementName>
+      <elementAttributes>
+        <entry>
+          <string>NetName</string>
+          <string>x30</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1060" y="2080"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Testcase</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Testdata</string>
+          <testData>
+            <dataString>
+clock WE des_reg Write_data source_reg1 source_reg2 read_out1 read_out2
+
+# TC01: Write all 31 registers
+0 0 0x00 0x00000000 0x00 0x00 0x00000000 0x00000000
+repeat(31) C 1 (n+1) (0xA5A50000+n+1) (n+1) 0x00 (0xA5A50000+n+1) 0x00000000
+
+# TC02: Read all registers using both ports
+0 0 0x00 0x00000000 0x00 0x1F 0x00000000 0xA5A5001F
+repeat(30) 0 0 0x00 0x00000000 (n+1) (30-n) (0xA5A50001+n) (0xA5A5001E-n)
+0 0 0x00 0x00000000 0x1F 0x00 0xA5A5001F 0x00000000
+
+# TC03: Overwrite x16
+C 1 0x10 0x12345678 0x10 0x11 0x12345678 0xA5A50011
+
+# TC04: Write to x0
+C 1 0x00 0xFFFFFFFF 0x00 0x10 0x00000000 0x12345678
+
+# TC05: Write protection
+C 0 0x1F 0x00000000 0x1F 0x10 0xA5A5001F 0x12345678
+
+# TC06: No clock edge
+0 1 0x01 0xFFFFFFFF 0x01 0x02 0xA5A50001 0xA5A50002
+
+# TC07: Read same register
+0 0 0x00 0x00000000 0x10 0x10 0x12345678 0x12345678
+
+# Final data retention check
+0 0 0x00 0x00000000 0x00 0x00 0x00000000 0x00000000
+repeat(15) 0 0 0x00 0x00000000 (n+1) (n+1) (0xA5A50001+n) (0xA5A50001+n)
+0 0 0x00 0x00000000 0x10 0x10 0x12345678 0x12345678
+repeat(15) 0 0 0x00 0x00000000 (n+17) (n+17) (0xA5A50011+n) (0xA5A50011+n)
+</dataString>
+          </testData>
+        </entry>
+      </elementAttributes>
+      <pos x="-260" y="300"/>
     </visualElement>
   </visualElements>
   <wires>

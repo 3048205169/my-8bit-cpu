@@ -226,20 +226,20 @@
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
-          <string>Input Splitting</string>
-          <string>4</string>
-        </entry>
-        <entry>
           <string>mirror</string>
           <boolean>true</boolean>
         </entry>
         <entry>
-          <string>Output Splitting</string>
-          <string>1,1,1,1</string>
-        </entry>
-        <entry>
           <string>rotation</string>
           <rotation rotation="3"/>
+        </entry>
+        <entry>
+          <string>Input Splitting</string>
+          <string>4</string>
+        </entry>
+        <entry>
+          <string>Output Splitting</string>
+          <string>1,1,1,1</string>
         </entry>
       </elementAttributes>
       <pos x="360" y="-80"/>
@@ -1559,7 +1559,7 @@
         </entry>
         <entry>
           <string>NetName</string>
-          <string>X32</string>
+          <string>X23</string>
         </entry>
       </elementAttributes>
       <pos x="660" y="1700"/>
