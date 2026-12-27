@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RV32I 指令编码器</title>
+<style>
+:root{color-scheme:light;--body:#f1f5f8;--navy:#102a3b;--ink:#172f42;--muted:#52687d;--line:#dae3e9;--teal:#007969;--mint:#72f2ce;--mono:'Cascadia Mono','SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace;--ui:Inter,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+*{box-sizing:border-box}body,h1,h2,p,fieldset{margin:0}body{color:var(--ink);font:15px/1.5 var(--ui);background:var(--body);-webkit-font-smoothing:antialiased}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;white-space:nowrap;padding:0;line-height:1.25;transition:background .15s,box-shadow .15s,transform .15s}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #31b49d;outline-offset:2px}button:disabled{opacity:.45;cursor:default}code,.mono{font-family:var(--mono)}[hidden]{display:none!important}
+.wide{max-width:1152px;width:calc(100% - 56px);margin:auto}
+header{background:var(--navy);color:white}header .wide,.brand,.tools,.bar,.row,.title,.btn,.summary,.valueRow,.chip,.modalHead,.barLeft,.badge{display:flex;align-items:center}
+header .wide,.bar,.summary,.valueRow,.modalHead{justify-content:space-between}
+header .wide{height:70px}.logo{width:40px;height:40px;color:var(--mint);margin-right:13px}.brand b{letter-spacing:-1px;font:700 26px var(--mono)}.brand h1{font-size:20px;font-weight:630;letter-spacing:1px;margin-left:16px;padding-left:16px;border-left:1px solid #456071;line-height:24px}
+.tools>*+*,.row>*+*,.barLeft>*+*{margin-left:9px}.btn{justify-content:center;font-weight:570;font-size:14px;min-height:34px;border-radius:8px;padding:7px 11px;color:#425a70;border:1px solid var(--line);background:white}
+.btn:hover{background:#edf6f8;color:#103d52}.icon{width:17px;height:17px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}.btn .icon+span,.btn span+.icon{margin-left:7px}.topbtn{color:#f3faff;border-color:#486171;background:#1d384a;min-height:37px}.topbtn:hover,.add:hover{color:white;background:#304f63}.badge{font:700 13px var(--mono);color:#a7ffe3;border-radius:5px;background:#265762;justify-content:center;min-width:22px;height:21px;margin-left:9px;padding-inline:5px}
+main.wide{margin-top:20px;margin-bottom:20px}.card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 8px #19344805,0 1px 2px #19344804;overflow:hidden}.inputs,.section{padding:18px 26px}.card+.card{margin-top:16px}
+h2{font-size:18px;font-weight:700;line-height:1.4}.title{flex-shrink:0}.step{font:700 15px var(--mono);color:var(--teal);margin-right:10px;letter-spacing:.01em}.bar{min-height:32px}.quiet{color:var(--muted);font-size:13px}.flat{border-color:transparent;background:transparent}
+.example{position:relative;display:flex}.example select{position:absolute;width:100%;height:100%;opacity:0;inset:0}.example:focus-within{outline:3px solid #31b49d;border-radius:8px}.example:hover .btn{background:#edf6f8}
+#form{display:grid;grid-template-columns:1.02fr 1.25fr repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+#form[data-len="2"]{grid-template-columns:1.02fr 1.25fr 1.3fr 1.3fr}#form[data-len="0"]{grid-template-columns:1fr 1.3fr 2.6fr}
+input,select,textarea{width:100%;min-width:0;border:1px solid #c8d5df;border-radius:9px;background:white;height:45px;padding:0 13px;outline:none;box-shadow:0 1px 2px #0d253b06;font-family:var(--mono);font-size:19px;font-weight:600}select{appearance:none;-webkit-appearance:none;line-height:1.3;font:600 16px var(--ui);padding-right:30px;overflow:hidden;text-overflow:ellipsis}
+option,optgroup{font:normal 15px var(--ui)}.select{display:block;position:relative}.select::after{content:"";pointer-events:none;position:absolute;right:15px;top:17px;width:7px;height:7px;transform:rotate(45deg);border-right:2px solid #597184;border-bottom:2px solid #597184}
+label{display:block;min-width:0}.label{display:flex;align-items:center;line-height:1.1;min-height:20px;white-space:nowrap;letter-spacing:.02em;color:var(--muted);font-size:13px;font-weight:540;margin-bottom:6px}.label b{font:700 15px var(--mono);color:var(--c);margin:0 6px 0 0}
+.operand .label::before{content:'';width:8px;height:8px;background:var(--c);border-radius:50%;margin-right:6px}
+.operand input{color:var(--c);caret-color:var(--ink)}input[aria-invalid=true]{border-color:#ca3e45;background:#fff7f7;color:#a1343a}input[aria-invalid=true]:focus{outline-color:#ffd4cd}
+.summary{background:#f2f7fa;padding:9px 14px;border-radius:9px;min-height:51px}.summary code{font-size:19px;font-weight:700;letter-spacing:.01em;white-space:nowrap}.summary .row{min-width:0}.summary #meaning{font-weight:520;font-size:14px;color:#40586d;text-align:right;margin-left:16px}
+.plain{padding:6px;color:#50677a;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}.plain:hover{background:#dce8ef;color:#112f41}
+.caution,.error{margin-top:10px;color:#96400e;background:#fff6e7;border-radius:7px;padding:9px 13px;font-size:14px}.error{color:#a3212b;background:#fff1f0}.section{padding-top:16px;padding-bottom:16px}.section+.section{border-top:1px solid var(--line)}
+#fields{display:grid;gap:7px;margin:12px 0 11px;grid-template-columns:var(--layout)}
+.field,.bit,.operand,.tone{color:var(--c)}.rd{--c:#ac4c0b;--bg:#fff1df;--bd:#f6d3ab}.rs1{--c:#155eae;--bg:#eaf3ff;--bd:#c5dafa}.rs2{--c:#007466;--bg:#def7ee;--bd:#aee5d3}.funct3{--c:#8c459c;--bg:#f7edfc;--bd:#e6cff3}.funct7{--c:#6049aa;--bg:#f0edff;--bd:#d8cefb}.opcode{--c:#b22e54;--bg:#ffedf1;--bd:#fac9d7}.imm{--c:#037184;--bg:#dff5fa;--bd:#b5e3ec}
+.field{min-width:0;position:relative;padding:10px 5px 9px;text-align:center;border-radius:10px;background:var(--bg);border:1px solid var(--bd);font-family:var(--mono);line-height:1.2}.field:hover,.field[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--c);border-color:var(--c)}.fieldName{font-weight:700;display:inline-block;font-size:15px}.fieldRange{font-size:13px;opacity:.95}.fieldBits{display:block;font-size:clamp(18px,1.7vw,24px);font-weight:bold;letter-spacing:.05em;margin:9px 0 7px}.fieldVal{font-size:13px;font-weight:540;font-family:var(--ui)}.field.long .fieldBits{letter-spacing:.025em;font-size:clamp(18px,1.62vw,23px)}
+#fields.many .fieldName,#fields.many .fieldRange{display:block}#fields.many .fieldRange{margin-top:2px}#fields.many .fieldName{font-size:14px}.hint{color:#4c6275;font-size:14px;display:flex;align-items:flex-start;min-height:22px}.hint .icon{margin:2px 8px 0 0;color:var(--teal)}.hint strong{font-weight:650}.sm{font-size:13px}.binary .title code{font-weight:bold}
+#pin:has(b){background:#e7f8f3}#pin.active{color:var(--teal);background:#eefbf6;border-color:#a4e1ce}
+#digits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.nibble{position:relative;background:#f6f9fb;border:1px solid #e2eaf0;border-radius:9px;min-width:0;text-align:center;padding:8px 0 6px;font-family:var(--mono);font-weight:bold;line-height:1.2}
+.nibble>div{display:flex;justify-content:center}.bit{font-size:clamp(19px,1.7vw,24px);border-radius:3px;padding:0 .085em 2px;position:relative}.bit.focused{background:var(--bg);box-shadow:inset 0 -2px 0 var(--c)}.bit.delta{background:#fff0b1;box-shadow:inset 0 -3px #db8a00}
+.nibble .arrow{width:14px;height:14px;display:block;margin:1px auto 2px;color:#829aab}.digit{display:block;font-size:21px}.nibble:hover{border-color:#a1b8c9}
+#compare{font-size:14px;background:#fffae7;padding:9px 12px;border-radius:8px;color:#75480b;margin-top:10px;overflow-wrap:anywhere}.hex{background:var(--navy);padding:16px 26px 18px;color:white;position:relative}
+.hex .step{color:var(--mint)}.hex h2{font-size:16px;color:#dae8ef;font-weight:550}.bigcode{color:var(--mint);font:bold clamp(32px,3.35vw,44px)/1.1 var(--mono);display:block;margin:7px 0 0;letter-spacing:.025em;font-variant-numeric:tabular-nums;user-select:all}
+.hex .btn,.primary{border:0;min-height:42px;padding:10px 17px}.primary{background:var(--teal);color:white}.primary:hover{background:#086457;color:white}.hex .primary{background:var(--mint);color:#092f34}.hex .primary:hover{background:#a1ffe4;color:#0f3745}.hex .add{background:#1f4052;color:white;border:1px solid #527082}.hex .add:hover{background:#305669}.hex .btn{font-size:15px}.hex .side{display:flex;align-items:center;flex-direction:column}
+small.note{display:block;line-height:1.5;margin-top:7px;color:#bdd3e1;font-size:12px}
+footer{display:flex;align-items:center;justify-content:space-between;margin:13px 2px 0;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:13px}.textbtn{font-weight:600;color:#096f66;padding:4px}.textbtn:hover{text-decoration:underline}
+#bad{padding:40px 30px;text-align:center}#bad h2{margin-bottom:8px}
+dialog{padding:0;width:min(565px,94vw);border:1px solid #dbe5ea;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 24px 82px #091e3340;max-height:88vh;overflow:auto}dialog:not([open]){display:none}dialog::backdrop{background:#0d223d69;backdrop-filter:blur(2px)}.modalHead{padding:18px 23px;border-bottom:1px solid var(--line)}.modalBody{padding:19px 23px 23px}.modalBody p{font-size:14px;line-height:1.75;color:#405569}.modalBody p+p{margin-top:10px}.modalBody .actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:9px;margin-top:19px}.modalBody input{margin:12px 0;font-size:17px}.modalBody .btn{min-height:39px}.sample{font-family:var(--mono);display:inline-block;padding:5px 8px;background:#eff5f8;margin:4px 4px 0 0;border-radius:6px;color:#124761;font-size:14px}.sample:hover{background:#d9edf2}.guide{line-height:1.65}.guide dt{font-weight:700}.guide dd{margin:4px 0 13px;color:#435a70;font-size:14px}.guide code{background:#f0f4f7;padding:1px 4px;border-radius:4px}
+#program{width:min(780px,95vw)}.listBox{margin-top:13px;overflow:auto;max-height:45vh}.table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;text-align:left}.table th{position:sticky;top:0;color:var(--muted);background:#edf3f6;z-index:1;font-size:13px}.table th,.table td{padding:9px 8px;border-bottom:1px solid var(--line)}.table tbody{font-family:var(--mono)}.table td:nth-child(3){font-weight:bold;color:var(--teal)}.table td:last-child{text-align:right}.table .plain:disabled{opacity:.25}.table .plain{font-size:13px;padding:5px}.linkcode{font-weight:600;color:#175797;font-family:inherit}.linkcode:hover{text-decoration:underline}.empty{text-align:center;padding:25px 10px;border:1px dashed #c4d4df;border-radius:10px;background:#f7fafc}#toast{background:#122d42;color:white;font-weight:600;padding:11px 18px;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);border-radius:10px;max-width:95vw;font-size:14px;box-shadow:0 6px 24px #0b263840;z-index:10}#status{font-size:13px;color:var(--teal);margin-top:10px}#manualText{height:120px;font-size:15px;padding:10px;margin-top:12px}
+@media(max-width:1040px){#fields .fieldName,#fields .fieldRange{display:block}#fields .fieldRange{margin-top:2px}#form{column-gap:10px}.fieldBits{font-size:18px}#form select{font-size:15px}#fields[data-fmt="B"],#fields[data-fmt="F"]{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{width:calc(100% - 34px)}.summary #meaning{font-size:13px}.inputs,.section,.hex{padding-inline:18px}}
+@media(max-width:850px){#form,#form[data-len="2"],#form[data-len="0"]{grid-template-columns:repeat(6,minmax(0,1fr))}#form label{grid-column:span 2}#form label:nth-child(-n+2),#form[data-len="2"] label{grid-column:span 3}.noargs{grid-column:1/-1}.label{font-size:12px}.summary{align-items:flex-start;flex-direction:column}.summary #meaning{margin-left:0;text-align:left;padding:3px 0}.fieldBits{font-size:17px}.nibble .bit{font-size:18px}.hex .btn{font-size:14px;padding:9px 14px}.hex .row{justify-content:flex-end}.brand h1{font-size:18px}.brand b{font-size:22px}.field.long .fieldBits{font-size:16px}.topbtn{font-size:13px}.logo{width:34px;height:34px;margin-right:9px}.bar .quiet{font-size:12px}}
+@media(max-width:720px){.wide{width:calc(100% - 22px)}header .wide{height:60px}.brand h1{font-size:16px;border-left:0;margin-left:7px;padding-left:0;letter-spacing:0}.brand b{font-size:19px}.logo{width:26px;height:26px;margin-right:6px}.tools .btn{padding:8px;min-height:34px}.tools .btn .btntext{display:none}.tools>*+*{margin-left:6px}.badge{margin-left:4px;font-size:11px;height:16px;min-width:16px}.inputs,.section,.hex{padding:14px}.card{border-radius:13px}.card+.card,main.wide{margin-top:12px}h2{font-size:16px}.step{font-size:13px;margin-right:6px}.bar .quiet{display:none}.btn{padding:6px 8px;font-size:13px}.btn .icon+span,.btn span+.icon{margin-left:4px}.bar .row>*+*{margin-left:4px}
+#fields,#fields[data-fmt="F"],#fields[data-fmt="B"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#fields[data-fmt="J"]{grid-template-columns:repeat(2,minmax(0,1fr))}#fields[data-fmt="U"] .field:first-child,.field.long{grid-column:1/-1}#fields[data-fmt="U"]{grid-template-columns:1fr 1fr}.field{padding:7px 1px}.fieldBits{margin:6px 0 4px;font-size:clamp(14px,3.8vw,19px);letter-spacing:.01em}.field.long .fieldBits{font-size:clamp(15px,4.4vw,20px)}.fieldName,#fields.many .fieldName{font-size:13px}.fieldRange,.fieldVal{font-size:12px}.hint{font-size:13px}.nibble .bit{font-size:clamp(16px,4.2vw,20px)}#digits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.nibble{padding:6px 0 4px}.digit{font-size:18px}.nibble .arrow{height:11px}.valueRow{flex-direction:column;align-items:stretch}.hex .row{margin-top:12px;justify-content:flex-start}.hex .btn{flex:1}.summary code{font-size:16px}.summary{padding-inline:9px}.summary .row{flex-wrap:wrap}.inputs .flat{padding-inline:5px}.summary #meaning{font-size:13px}.modalHead,.modalBody{padding:15px}.modalBody input{font-size:16px}.bar{flex-wrap:wrap}.binary .bar .row{margin-left:auto}.smhide{display:none}footer{font-size:12px}.label b{font-size:13px;margin-right:3px}.operand .label::before{display:none}.operand input{font-size:17px;padding:0 8px}.label{letter-spacing:0}.field .fieldRange{font-size:11px}}
+@media(max-width:410px){.bar .btn{font-size:12px;padding:6px}.bar .icon{width:15px;height:15px}.binary #pin .icon{display:none}.row .icon+span{margin-left:3px}.label{font-size:11px}.label b{font-size:12px}.inputs,.section,.hex{padding:12px 10px}.summary code{font-size:15px}.fieldBits{font-size:14px}.brand h1{font-size:15px}.bigcode{font-size:31px}}
+#binaryWord{font:600 clamp(14px,1.3vw,17px) var(--mono);letter-spacing:.045em;color:#3a546b;user-select:all}
+@media(max-width:1180px){#fields .fieldName,#fields .fieldRange{display:block}#fields .fieldRange{margin-top:2px}}
+@media(min-width:721px) and (max-width:900px){#fields[data-fmt="J"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1100px){#fields[data-fmt="J"] .fieldName{font-size:13px}}
+@media(max-width:850px){.binary .bar{flex-wrap:wrap} #binaryWord{order:3;width:100%;font-size:clamp(12px,3.6vw,16px);text-align:center;margin-top:8px;letter-spacing:.02em}}
+@media(min-width:1041px) and (max-height:805px){header .wide{height:55px}.logo{width:33px;height:33px}.card+.card,main.wide{margin-top:10px}main.wide{margin-bottom:5px}.inputs,.section,.hex{padding-block:10px}#form{margin:8px 0}#digits{margin-top:6px}#fields{margin:7px 0 8px}.summary{min-height:43px;padding:5px 12px}.field{padding:8px 5px}.fieldBits{margin:5px 0}.nibble{padding:6px 0 4px}.bigcode{margin-top:3px;font-size:38px}footer{margin-top:8px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+<symbol id="reverse" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+<symbol id="compareIcon" viewBox="0 0 24 24"><path d="M8 6h13m-4-4 4 4-4 4M16 18H3l4 4M7 14l-4 4"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="19.5" cy="18" r="1.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header><div class="wide">
+ <div class="brand"><svg viewBox="0 0 40 40" class="logo" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="6" y="6" width="28" height="28" rx="6"/><path d="M13 2v4m7-4v4m7-4v4M13 34v4m7-4v4m7-4v4M2 13h4m-4 7h4m-4 7h4m28-14h4m-4 7h4m-4 7h4"/><path d="m13 24 6-11m2 14 6-11" stroke-width="3.5"/></svg><b>RV32I</b><h1>指令编码器</h1></div>
+ <div class="tools"><button id="importBtn" class="btn topbtn" title="粘贴汇编或反查机器码" aria-label="粘贴汇编或反查机器码"><svg class="icon"><use href="#reverse"/></svg><span class="btntext">粘贴 / 反查</span></button><button id="programBtn" class="btn topbtn" title="程序清单" aria-label="程序清单"><svg class="icon"><use href="#list"/></svg><span class="btntext">程序清单</span><b class="badge" id="count">0</b></button></div>
+</div></header>
+<main class="wide">
+ <section class="card inputs">
+  <div class="bar"><h2 class="title"><span class="step">01</span>填写汇编指令</h2><div class="row">
+   <button id="resetBtn" class="btn flat"><svg class="icon"><use href="#reset"/></svg><span>重置</span></button>
+   <div class="example"><span class="btn">载入示例<svg class="icon" style="margin-left:6px"><use href="#down"/></svg></span><select id="sample" aria-label="载入示例"><option value="" disabled selected>选择一条指令</option></select></div>
+  </div></div>
+  <div id="form"><label><span class="label">指令格式</span><span class="select"><select id="fmt"></select></span></label><label><span class="label">指令助记符</span><span class="select"><select id="op"></select></span></label></div>
+  <datalist id="regs"></datalist>
+  <div class="summary" id="summary"><div class="row"><code id="asm"></code><button class="plain" id="copyAsm" title="复制汇编" aria-label="复制汇编"><svg class="icon"><use href="#copy"/></svg></button></div><p id="meaning"></p></div>
+  <div class="error" id="invalid" role="alert" hidden></div><div class="caution" id="warn" hidden></div>
+ </section>
+ <div id="bad" class="card" hidden><h2>等待有效的操作数</h2><p class="quiet">修正上方输入后，字段和机器码会自动更新。</p></div>
+ <article class="card" id="result">
+  <section class="section">
+   <div class="bar"><h2 class="title"><span class="step">02</span>拆解指令字段</h2><div class="quiet">高位 <code>31</code> → 低位 <code>0</code>　·　点击字段查看作用</div></div>
+   <div id="fields" aria-label="按最高位到最低位排列的指令字段"></div>
+   <div class="hint"><svg class="icon"><use href="#info"/></svg><span id="detail"></span></div>
+  </section>
+  <section class="section binary">
+   <div class="bar"><h2 class="title"><span class="step">03</span>32 位二进制</h2><code id="binaryWord"></code><div class="row">
+     <button id="pin" class="btn flat" title="固定当前指令，再修改输入，比较哪些位发生了变化"><svg class="icon"><use href="#compareIcon"/></svg><span id="pinText">固定对照</span></button>
+     <button id="copyBin" class="btn"><svg class="icon"><use href="#copy"/></svg><span>复制 BIN</span></button>
+   </div></div>
+   <div id="digits"></div>
+   <p id="compare" hidden></p>
+  </section>
+  <section class="hex"><div class="valueRow">
+   <div><h2 class="title"><span class="step">04</span>十六进制机器码</h2><output id="hex" class="bigcode" aria-live="polite"></output></div>
+   <div class="row"><button class="btn add" id="append"><svg class="icon"><use href="#plus"/></svg><span>加入清单</span></button><button class="btn primary" id="copyHex"><svg class="icon"><use href="#copy"/></svg><span>复制 HEX</span></button></div>
+  </div></section>
+ </article>
+ <footer><span>每 4 位二进制对应 1 个十六进制数字。<span class="smhide">复制 HEX 可直接用于 Digital 的 Prog_Data。</span></span><button class="textbtn" id="helpBtn">输入规则与说明</button></footer>
+ <noscript>请在支持 JavaScript 的浏览器中打开本文件。</noscript>
+</main>
+<dialog id="importDialog" aria-labelledby="pasteTitle"><div class="modalHead"><h2 id="pasteTitle">粘贴汇编或反查机器码</h2><button class="plain" data-dismiss aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><div class="modalBody">
+ <p>输入一条汇编、8 位 HEX 或 32 位二进制。反查时使用完整指令字，保留开头的 0。</p><input id="incoming" autocomplete="off" spellcheck="false" placeholder="如 0x002081B3 或 add x3, x1, x2" aria-label="汇编或机器码">
+ <div id="quick"><button class="sample">0x002081B3</button><button class="sample">addi x3, x3, -2</button><button class="sample">lw x3, 4(x1)</button></div>
+ <p id="pasteError" class="error" role="alert" hidden></p><div class="actions"><button class="btn" data-dismiss>取消</button><button class="btn primary" id="readBtn">填入并拆解</button></div>
+</div></dialog>
+<dialog id="program" aria-labelledby="listTitle"><div class="modalHead"><h2 id="listTitle">程序清单</h2><button class="plain" data-dismiss aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+ <div class="modalBody"><p>从地址 0 开始，每条指令占 4 字节。点击汇编可回到编辑区查看。清单保留在当前页面，关闭前请导出。</p>
+ <div id="listContent" class="listBox"></div><div class="actions"><button id="loadDemo" class="btn">追加示例程序</button><button id="copyList" class="btn">复制地址和 HEX</button><button id="download" class="primary btn">导出 HEX 文本</button></div>
+ <p id="status" role="status"></p><div class="hint" style="margin-top:13px"><svg class="icon"><use href="#info"/></svg><span>示例程序用两条 ADDI 写入 5 和 7，再做加法，最后用两个读口同时读 x3。导出文件每行一个 32 位指令字，不含地址和 0x 前缀。</span></div>
+ </div></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="modalHead"><h2 id="helpTitle">输入规则与说明</h2><button class="plain" data-dismiss aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><div class="modalBody">
+<dl class="guide">
+<dt>先试一条加法</dt><dd>默认的 <code>add x3, x1, x2</code> 把 x1 和 x2 的和写到 x3。点「固定对照」，把 ADD 切换成 SUB，就能看到第 30 位改变。字段按指令位号从高到低排列。</dd>
+<dt>寄存器与立即数</dt><dd>寄存器可填 <code>x0</code> 至 <code>x31</code>、编号或 ABI 别名。x0 恒为 0。整数支持十进制、0x 和 0b。I 型普通立即数和 S 型偏移可用 −2048 至 2047，也可直接填 12 位补码，如 <code>0xFFE</code> 表示 −2。移位量为 0 至 31。U 型只填高 20 位，如 <code>0x12345</code>。</dd>
+<dt>分支与跳转</dt><dd>B 型和 JAL 用相对此条指令 PC 的有符号字节偏移，必须是偶数。只支持 32 位指令的 CPU 跳转目标应按 4 字节对齐。JALR 的立即数是寄存器相对偏移。工具不解析符号标签或伪指令，调整程序顺序后需手动检查偏移。</dd>
+<dt>CPU 的支持范围</dt><dd>这里可以编码 40 条 RV32I 基本指令。你已验证的双阶段 CPU 先用 ADD 和 ADDI，其他指令需要对应的数据通路和控制逻辑。该工具只编码和拆解指令，不模拟 CPU。</dd>
+<dt>如何装入 Digital</dt><dd>按程序清单的地址和 HEX 分别填写 <code>Prog_Address</code> 和 <code>Prog_Data</code>。这里显示完整指令字，无需颠倒字节。BIN 复制后为连续 32 位数字。清单导出的文本适合核对或继续转换，不是四个 Bank 的独立镜像。</dd>
+</dl><div class="actions"><button class="btn primary" data-dismiss>知道了</button></div></div></dialog>
+<dialog id="manual"><div class="modalHead"><h2>手动复制</h2><button class="plain" data-dismiss aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><div class="modalBody"><p>浏览器未允许自动复制。按 Ctrl+C 或长按选中的文字即可。</p><textarea id="manualText" aria-label="可复制的内容" readonly></textarea></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+/* One RV32I word. Bit layout and field labels share one source of truth. */
+const ISA=(()=>{
+  const ops={}, groups={R:'寄存器运算',I:'立即数、加载等',S:'存储',B:'条件分支',U:'高位立即数',J:'跳转'};
+  function def(kind,code,items){
+    for(const [op,name,f3,f7] of items){
+      const fmt='ALKHFY'.includes(kind)?'I':kind;
+      ops[op]={op,name,kind,fmt,code,f3,f7};
+    }
+  }
+  def('R',0x33,[['ADD','加法',0,0],['SUB','减法',0,32],['AND','按位与',7,0],['OR','按位或',6,0],['XOR','按位异或',4,0],['SLL','逻辑左移',1,0],['SRL','逻辑右移',5,0],['SRA','算术右移',5,32],['SLT','有符号小于',2,0],['SLTU','无符号小于',3,0]]);
+  def('A',0x13,[['ADDI','立即数加法',0],['ANDI','立即数与',7],['ORI','立即数或',6],['XORI','立即数异或',4],['SLTI','有符号小于立即数',2],['SLTIU','无符号小于立即数',3]]);
+  def('H',0x13,[['SLLI','立即数逻辑左移',1,0],['SRLI','立即数逻辑右移',5,0],['SRAI','立即数算术右移',5,32]]);
+  def('L',3,[['LW','加载字',2],['LB','加载字节',0],['LH','加载半字',1],['LBU','无符号加载字节',4],['LHU','无符号加载半字',5]]);
+  def('K',0x67,[['JALR','寄存器间接跳转',0]]);
+  def('S',0x23,[['SW','存储字',2],['SH','存储半字',1],['SB','存储字节',0]]);
+  def('B',0x63,[['BEQ','相等分支',0],['BNE','不等分支',1],['BLT','有符号小于分支',4],['BGE','有符号大于等于分支',5],['BLTU','无符号小于分支',6],['BGEU','无符号大于等于分支',7]]);
+  def('U',0x37,[['LUI','加载高 20 位']]);def('U',0x17,[['AUIPC','高位立即数加 PC']]);
+  def('J',0x6f,[['JAL','跳转并链接']]);
+  def('F',0x0f,[['FENCE','内存屏障',0]]);
+  def('Y',0x73,[['ECALL','环境调用',0],['EBREAK','断点',0]]);
+  const specs={R:'rd rs1 rs2',A:'rd rs1 imm',H:'rd rs1 imm',L:'rd imm rs1',K:'rd imm rs1',B:'rs1 rs2 imm',S:'rs2 imm rs1',U:'rd imm',J:'rd imm',Y:'',F:'pred succ'};
+  const keys=d=>specs[d.kind].split(' ').filter(Boolean);
+  const abi='zero ra sp gp tp t0 t1 t2 s0 s1 a0 a1 a2 a3 a4 a5 a6 a7 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 t3 t4 t5 t6'.split(' ');
+  const bits=(v,n)=>((v>>>0).toString(2).padStart(n,'0').slice(-n));
+  const hex=(v,n=8)=>'0x'+(v>>>0).toString(16).toUpperCase().padStart(n,'0');
+  const sext=(v,n)=>(v<<(32-n))>>(32-n);
+  const ranges={A:[-2048,2047],K:[-2048,2047],L:[-2048,2047],S:[-2048,2047],H:[0,31],U:[0,1048575],B:[-4096,4094],J:[-1048576,1048574]};
+  function fail(s,k){const err=new Error(s);err.key=k;throw err}
+  function parse(d,k,s) {
+    s=String(s??'').trim().toLowerCase().replace(/^[−－]/,'-');
+    if(k==='pred'||k==='succ'){
+      if(!s||!(/^(?:i?o?r?w?|0)$/.test(s)))fail('集合请按 i、o、r、w 的顺序填写，如 rw、iorw 或 0。',k);
+      return [...'iorw'].reduce((v,c)=>v*2+Number(s.includes(c)),0)
+    }
+    if(k!=='imm'){
+      let v=s==='fp'?8:abi.indexOf(s);
+      if(/^x?\d{1,2}$/.test(s))v=Number(s.replace('x',''));
+      if(v<0||v>31)fail(k+' 需要填 x0 至 x31，也可以直接输入编号 0 至 31。',k);
+      return v
+    }
+    if(!/^[+-]?(?:0x[\da-f]+|0b[01]+|\d+)$/.test(s))fail('请输入十进制整数、0x 十六进制或 0b 二进制。',k);
+    let v=Number(s.replace(/^[+-]/,''))*(s.startsWith('-')?-1:1);
+    if('ALKS'.includes(d.kind)&&/^0[xb]/.test(s)&&v>=2048&&v<4096)v-=4096;
+    const [lo,hi]=ranges[d.kind];
+    if(!Number.isSafeInteger(v)||v<lo||v>hi)fail((d.kind==='H'?'移位量':d.kind==='U'?'高 20 位':d.kind==='J'||d.kind==='B'?'字节偏移量':'立即数')+' 的范围为 '+lo+' 至 '+hi+'。',k);
+    if((d.kind==='B'||d.kind==='J')&&v%2)fail('分支或跳转的字节偏移必须为偶数。该指令的最低位固定为 0。',k);
+    return v
+  }
+  const io=v=>[...'iorw'].filter((_,i)=>v&(8>>i)).join('')||'0';
+  const str=(d,k,v)=>k==='imm'?(d.kind==='U'?hex(v,5):String(v)):k==='pred'||k==='succ'?io(v):'x'+v;
+  function encode(op,raw){
+    if(!Object.prototype.hasOwnProperty.call(ops,op))fail('没有找到这条指令。请使用 RV32I 基本指令，如 add x3, x1, x2。');
+    const d=ops[op],ks=keys(d),v={};for(const k of ks)v[k]=parse(d,k,raw[k]);
+    const {rd,rs1,rs2,imm:i}=v, k=d.kind,fs=[];
+    const add=(id,n,u,role=id,desc='')=>fs.push({id,n,b:bits(u,n),u,role,desc});
+    const im=(hi,lo=hi)=>add('imm['+hi+(hi===lo?'':':'+lo)+']',hi-lo+1,(i>>>lo)&((1<<(hi-lo+1))-1),'imm');
+    const a=()=>add('rs1',5,rs1),b=()=>add('rs2',5,rs2),dest=()=>add('rd',5,rd),f=()=>add('funct3',3,d.f3),g=()=>add('funct7',7,d.f7);
+    switch(k){
+      case 'R':g();b();a();f();dest();break;
+      case 'H':add('imm[11:5]',7,d.f7,'funct7','移位操作的固定编码');add('shamt',5,i,'imm','移位量');a();f();dest();break;
+      case 'A':case 'L':case 'K':im(11,0);a();f();dest();break;
+      case 'S':im(11,5);b();a();f();im(4,0);break;
+      case 'B':im(12);im(10,5);b();a();f();im(4,1);im(11);break;
+      case 'U':add('imm[31:12]',20,i,'imm','高 20 位');dest();break;
+      case 'J':im(20);im(10,1);im(11);im(19,12);dest();break;
+      case 'F':add('fm',4,0,'funct7','普通屏障');add('pred',4,v.pred,'rs2','前序集合');add('succ',4,v.succ,'rs1','后继集合');add('rs1',5,0,'rs1','保留位');f();add('rd',5,0,'rd','保留位');break;
+      case 'Y':add('imm[11:0]',12,Number(op==='EBREAK'),'imm','系统操作编码');add('rs1',5,0,'rs1','固定为 0');f();add('rd',5,0,'rd','固定为 0');break;
+    }
+    add('opcode',7,d.code);
+    let at=32;
+    for(const t of fs){
+      t.hi=at-1;t.lo=at-=t.n;t.range=t.hi===t.lo?''+t.hi:t.hi+':'+t.lo;
+      t.value= t.id==='pred'||t.id==='succ'?io(t.u): /^r/.test(t.id)?'x'+t.u:
+        t.id==='shamt'?t.u+' 位':t.role==='imm'&&'ALK'.includes(k)?String(i):
+        hex(t.u,Math.ceil(t.n/4));
+    }
+    if(at!==0)throw Error('字段位宽错误');
+    const bin=fs.map(t=>t.b).join(''),num=parseInt(bin,2);
+    const args=ks.map(s=>str(d,s,v[s]));
+    const tail='LKS'.includes(k)?args[0]+', '+args[1]+'('+args[2]+')':args.join(', ');
+    const asm=op.toLowerCase()+(tail?' '+tail:'');
+    return {op,d,v,fs,bin,num,hex:hex(num),asm,args}
+  }
+  function decode(raw) {
+    const s=String(raw).trim().replace(/[\s_]/g,'');
+    let w;
+    if(/^(?:0b)?[01]{32}$/i.test(s))w=parseInt(s.slice(-32),2);
+    else if(/^(?:0x)?[0-9a-f]{8}$/i.test(s))w=parseInt(s.slice(-8),16);
+    else fail('机器码应为 8 个十六进制数字或 32 个二进制位，可带 0x 或 0b。');
+    const code=w&127,f3=w>>>12&7,f7=w>>>25;
+    for(const d of Object.values(ops)){
+      if(d.code!==code||(d.f3!=null&&d.f3!==f3)||(d.f7!=null&&d.f7!==f7))continue;
+      const p={rd:w>>>7&31,rs1:w>>>15&31,rs2:w>>>20&31,imm:w>>20};
+      if(d.kind==='S')p.imm=sext(f7<<5|p.rd,12);
+      if(d.kind==='H')p.imm=p.rs2;
+      if(d.kind==='U')p.imm=w>>>12;
+      if(d.kind==='B')p.imm=sext((w>>>31)<<12|(w>>>7&1)<<11|(w>>>25&63)<<5|(w>>>8&15)<<1,13);
+      if(d.kind==='J')p.imm=sext((w>>>31)<<20|(w>>>12&255)<<12|(w>>>20&1)<<11|(w>>>21&1023)<<1,21);
+      if(d.kind==='F'){p.pred=io(w>>>24&15);p.succ=io(w>>>20&15)}
+      const e=encode(d.op,p);
+      if(e.num===w)return e;
+    }
+    fail(w===0?'全零字不是可执行的 RV32I 指令。你目前的 FSM 会在此处阻塞。':'机器码未匹配本工具支持的标准编码。请确认顺序，输入完整指令字。');
+  }
+  function fromText(s){
+    s=String(s).split('#')[0].trim().replace(/，/g,',').replace(/（/g,'(').replace(/）/g,')');
+    if(!s)fail('请先输入汇编指令或机器码。');
+    if(/^(0[xb]|\d)/i.test(s)||/^[a-f\d]{8}$/i.test(s.replace(/[\s_]/g,'')))return decode(s);
+    const parts=s.match(/^(\S+)(?:\s+(.+))?$/);if(!parts)fail('每次只读取一条指令。');
+    const op=parts[1].toUpperCase();
+    if(!Object.prototype.hasOwnProperty.call(ops,op))fail('没有找到这条助记符。请使用 RV32I 基本指令。');
+    const d=ops[op],ks=keys(d);let tail=parts[2]||'';
+    if(d.kind==='F'&&!tail)tail='iorw, iorw';
+    let args=tail?tail.split(',').map(x=>x.trim()):[];
+    if('LKS'.includes(d.kind)){
+      if(args.length===2){
+        const a=args[1].match(/^([^()\s]*)\s*\(\s*([^()\s]+)\s*\)$/);
+        if(!a)fail('访存或 JALR 请用偏移量(基址寄存器) 的形式，如 lw x3, 4(x1)。');
+        args=[args[0],a[1]||'0',a[2]];
+      }else if(d.kind==='K'&&args.length===3){args=[args[0],args[2],args[1]]}
+      else fail('请用偏移量(基址寄存器) 的形式，如 sw x3, 4(x1)。')
+    }
+    if(args.length!==ks.length||args.some(a=>!a))fail(op+' 需要 '+ks.length+' 个操作数，多个操作数用逗号隔开。');
+    return encode(op,Object.fromEntries(ks.map((k,i)=>[k,args[i]])))
+  }
+  return {ops,groups,keys,str,encode,decode,fromText,hex,bits,ranges,abi,io};
+})();
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a};
+const demo=['addi x1, x0, 5','addi x2, x0, 7','add x3, x1, x2','add x4, x3, x3'];
+const examples=[demo[2],demo[0],demo[1],demo[3],'add x1, x1, x2','addi x3, x3, -2','sub x3, x1, x2','srai x5, x2, 31','lw x3, 4(x1)','sw x3, 8(x1)','beq x1, x2, -8','lui x5, 0x12345','jal x1, 16'];
+const fmtFirst={R:'ADD',I:'ADDI',S:'SW',B:'BEQ',U:'LUI',J:'JAL'};
+let selected='ADD', state=null, compare=null, picked=-1, timer=0, focusOp=null;
+let regs={rd:'x3',rs1:'x1',rs2:'x2',pred:'iorw',succ:'iorw'};
+let ims={A:'5',H:'1',L:'4',K:'0',S:'4',B:'8',U:'0x12345',J:'16'};
+const program=[];
+const roleFor=k=>k==='pred'?'rs2':k==='succ'?'rs1':k;
+function fillMenus(){
+ for(const f of Object.keys(ISA.groups)){
+   $('fmt').add(new Option(f+' 型 · '+ISA.groups[f],f));
+   const group=el('optgroup');group.label=f+' 型 · '+ISA.groups[f];
+   for(const d of Object.values(ISA.ops))if(d.fmt===f)group.appendChild(new Option(d.op+' · '+d.name,d.op));
+   $('op').appendChild(group)
+ }
+ examples.forEach(s=>$('sample').add(new Option(s,s)));
+ ISA.abi.forEach((n,i)=>{const opt=el('option');opt.value='x'+i;opt.label=n;$('regs').appendChild(opt)});
+}
+function fieldName(d,key){
+ if(key==='imm'){
+   if(d.kind==='H')return ['shamt','移位量'];
+   if(d.kind==='U')return ['imm','高 20 位'];
+   if(d.kind==='A')return ['imm','立即数'];
+   return ['imm','字节偏移']
+ }
+ return [key,({rd:'目标寄存器',rs1:'LSK'.includes(d.kind)?'基址寄存器':'源寄存器 1',rs2:d.kind==='S'?'写入数据':'源寄存器 2',pred:'前序集合',succ:'后继集合'})[key]]
+}
+function drawForm(op){
+ selected=op; const d=ISA.ops[op],ks=ISA.keys(d);
+ $('fmt').value=d.fmt;$('op').value=op;
+ picked=-1;focusOp=null;
+ const form=$('form');
+ while(form.children.length>2)form.lastElementChild.remove();
+ form.dataset.len=ks.length;
+ if(!ks.length)form.appendChild(el('p','noargs quiet','固定机器码，无需填写寄存器或立即数。'));
+ for(const key of ks){
+   const role=roleFor(key),field=el('label','operand '+role),lab=el('span','label'),input=el('input');
+   const [name,title]=fieldName(d,key);
+   lab.append(el('b','',name),document.createTextNode(title));
+   input.id='arg-'+key;input.type='text';input.spellcheck=false;input.autocomplete='off';input.setAttribute('aria-label',name+' '+title);
+   input.value=key==='imm'?ims[d.kind]:regs[key];
+   input.placeholder=key==='imm'?ISA.ranges[d.kind].join('…'):key==='pred'||key==='succ'?'iorw':'x0…x31';
+   input.title=key==='imm'?('范围 '+ISA.ranges[d.kind].join(' 到 ')):key==='pred'||key==='succ'?'按 i、o、r、w 顺序选择':'寄存器编号、x0 到 x31 或 ABI 别名';
+   if(/^r/.test(key))input.setAttribute('list','regs');
+   input.oninput=()=>{if(key==='imm')ims[d.kind]=input.value;else regs[key]=input.value;focusOp=key;picked=-1;refresh()};
+   input.onfocus=()=>{input.select();focusOp=key;picked=-1;highlight()};
+   input.onblur=()=>{if(state&&/^r/.test(key))input.value=regs[key]='x'+state.v[key];focusOp=null;highlight()};
+   input.onkeydown=ev=>{if(ev.key==='Enter')input.blur()};
+   field.append(lab,input);form.appendChild(field)
+ }
+ refresh();
+}
+function setWord(e){
+ const {d,v}=e;
+ for(const k of ISA.keys(d)){
+   let s=ISA.str(d,k,v[k]);if(k==='imm')ims[d.kind]=s;else regs[k]=s
+ }
+ drawForm(e.op)
+}
+function meaning(e){
+ const o=e.op,k=e.d.kind,v=e.v,a='x'+v.rs1,b='x'+v.rs2,t='x'+v.rd,i=v.imm,right=k==='R'?b:String(i);
+ const how={ADD:'+',ADDI:'+',SUB:'−',AND:'&',ANDI:'&',OR:'|',ORI:'|',XOR:'⊕',XORI:'⊕',SLL:'逻辑左移',SLLI:'逻辑左移',SRL:'逻辑右移',SRLI:'逻辑右移',SRA:'算术右移',SRAI:'算术右移',SLT:'<',SLTI:'<',SLTU:'<',SLTIU:'<'}[o];
+ const offset=(r,x)=>r+(x<0?' − ':' + ')+Math.abs(x);
+ if(how){
+   if(o.startsWith('SLT'))return t+' ← '+(o.endsWith('U')?'无符号':'有符号')+'比较 '+a+' < '+right+' 的结果（1 或 0）';
+   if(k==='H'||/^(SLL|SRA|SRL)$/.test(o))return t+' ← '+a+' '+how+' '+(k==='R'?b+' 的低 5 位指定的位数':i+' 位');
+   return t+' ← '+(o==='ADDI'?offset(a,i):a+' '+how+' '+(i<0?'('+right+')':right))
+ }
+ if(k==='L')return t+' ← 从地址 '+offset(a,i)+' '+e.d.name;
+ if(k==='S')return '向地址 '+offset(a,i)+' 写入 '+b+' 的低 '+({SB:8,SH:16,SW:32})[o]+' 位';
+ if(k==='B')return '若 '+a+' '+({BEQ:'=',BNE:'≠',BLT:'<',BGE:'≥',BLTU:'<',BGEU:'≥'})[o]+' '+b+(/U$/.test(o)?'（无符号）':'')+'，跳至 '+offset('PC',i);
+ if(k==='K')return t+' ← PC + 4，跳至 ('+offset(a,i)+') & ~1';
+ if(k==='J')return t+' ← PC + 4，跳至 '+offset('PC',i);
+ if(k==='U')return t+' ← '+(o==='AUIPC'?'PC + ':'')+ISA.hex(i<<12);
+ if(k==='F')return '约束前序与后继访问的顺序';
+ return o==='ECALL'?'向执行环境请求服务':'触发断点异常'
+}
+function explain(e){
+ const k=e.d.kind,i=e.v.imm;
+ if(k==='R')return 'rd 选择写回位置，rs1 和 rs2 选择两个读口。这里编码的是寄存器编号，与寄存器中保存的数值无关。';
+ if(k==='H')return '高 7 位选择移位操作，shamt 占 5 位，可移 0 到 31 位。此处没有第二个源寄存器。';
+ if(k==='F')return 'i、o、r、w 依次表示设备输入、设备输出、内存读和内存写。这里使用普通 FENCE 编码。';
+ if(k==='Y')return '系统指令使用固定字段，rs1 和 rd 均为 0。';
+ if(k==='U')return '填写高 20 位，运算时低 12 位补 0，形成 '+ISA.hex(i<<12)+'。';
+ if(k==='B'||k==='J')return '偏移相对当前指令的 PC，单位为字节。imm[0] 固定为 0，其余各位分段存放，按上面的顺序拼接。';
+ if(k==='S')return 'rs2 指定要存储的数据，rs1 指定基址。偏移 '+i+' 的 12 位补码为 '+ISA.bits(i,12)+'，拆成高 7 位和低 5 位。';
+ return (i<0?i+' 用 12 位补码表示为 '+ISA.bits(i,12)+'。':'立即数 '+i+' 占高 12 位。')+'指令的第 24 到 20 位属于立即数，不表示第二个源寄存器。'
+}
+function describe(t,e){
+ const k=e.d.kind,id=t.id;
+ const head=id+' ['+t.range+'] · '+t.n+' 位。';
+ if(t.desc&&id!=='shamt'&&k!=='U')return head+t.desc+'，编码值为 '+t.value+'。';
+ if(id==='rd')return head+'连接寄存器堆的 des_reg。'+(t.u?'允许写回时，目标是 x'+t.u+'。':'x0 始终为 0，写入的数据会被丢弃。');
+ if(id==='rs1'||id==='rs2')return head+'连接 source_reg'+id.slice(-1)+'，读口 '+id.slice(-1)+' 选中 x'+t.u+'。'+(k==='S'&&id==='rs2'?'该寄存器提供待存的数据。':'寄存器编号和读出的数值可以不同。');
+ if(id==='opcode')return head+'操作码 '+t.value+' 用于识别指令大类。'+(k==='R'?'例如 ADD 和 SUB 都属于寄存器运算，opcode 相同。':'');
+ if(id==='funct7'||id==='funct3')return head+'译码器结合 opcode 和功能字段识别 '+e.op+'。'+(e.op==='ADD'||e.op==='SUB'?'ADD 和 SUB 的 funct3 相同，funct7 分别是 0x00 和 0x20。':'');
+ return head+explain(e)
+}
+function layout(e){
+ const labels=$('fields'),many=e.fs.length>6||e.d.kind==='J';
+ labels.textContent='';labels.className=many?'many':'';labels.dataset.fmt=e.d.kind==='F'?'F':e.d.fmt;
+ labels.style.setProperty('--layout',e.fs.map(t=>(t.n+5)+'fr').join(' '));
+ e.fs.forEach((t,j)=>{
+  const f=el('button','field '+t.role+(t.n>10?' long':''));f.type='button';
+  f.setAttribute('aria-pressed','false');f.title=describe(t,e);
+  f.append(el('span','fieldName',t.id),document.createTextNode(' '),el('span','fieldRange','['+t.range+']'),el('span','fieldBits',t.b),el('span','fieldVal',t.n+' 位 · '+t.value));
+  f.onclick=()=>{focusOp=null;picked=picked===j?-1:j;highlight()};labels.appendChild(f)
+ });
+ const digits=$('digits');digits.textContent='';digits.setAttribute('aria-label',e.bin);
+ for(let n=0;n<8;n++){
+   const item=el('div','nibble'),bits=el('div'),str=e.bin.slice(n*4,n*4+4);
+   item.title='['+(31-4*n)+':'+(28-4*n)+']   '+str+' = 0x'+e.hex[2+n];
+   for(let j=0;j<4;j++){
+    const idx=4*n+j, pos=31-idx, q=e.fs.findIndex(t=>t.lo<=pos&&pos<=t.hi),t=e.fs[q];
+    const b=el('span','bit '+t.role,str[j]);b.title='bit '+pos+' · '+t.id+' = '+t.b;b.dataset.f=String(q);b.dataset.at=String(idx);bits.appendChild(b)
+   }
+   item.appendChild(bits);
+   item.insertAdjacentHTML('beforeend','<svg class="icon arrow" aria-hidden="true"><use href="#arr"/></svg>');
+   item.appendChild(el('span','digit',e.hex[2+n]));digits.appendChild(item)
+ }
+}
+function highlight(){
+ if(!state)return;
+ const linked=t=>focusOp==='imm'?t.role==='imm':t.id===focusOp;
+ const marked=state.fs.map((t,j)=>picked===j||!!focusOp&&linked(t));
+ [...$('fields').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(marked[j])));
+ document.querySelectorAll('.bit').forEach(b=>b.classList.toggle('focused',marked[+b.dataset.f]));
+ $('detail').textContent=picked>=0?describe(state.fs[picked],state):explain(state)
+}
+function showCompare(){
+ $('pin').classList.toggle('active',!!compare);
+ $('pinText').textContent=compare?'取消对照':'固定对照';$('pin').setAttribute('aria-pressed',String(!!compare));
+ $('compare').hidden=!compare;
+ if(!state)return;
+ const diff=[];
+ document.querySelectorAll('.bit').forEach(b=>{
+  const a=+b.dataset.at,changed=!!compare&&compare.bin[a]!==state.bin[a];
+  b.classList.toggle('delta',changed);
+  if(changed)diff.push(31-a)
+ });
+ if(compare)$('compare').textContent='对照 '+compare.asm+'  ·  '+compare.hex+'　'+(!diff.length?'当前相同。试着换一条指令或改一个寄存器。':'共 '+diff.length+' 位变化，黄色标出 bit '+diff.join('、')+'。')
+}
+function refresh(){
+ const d=ISA.ops[selected],raw={};
+ for(const k of ISA.keys(d)){
+  const f=$('arg-'+k);raw[k]=f.value;f.removeAttribute('aria-invalid')
+ }
+ $('warn').hidden=true;
+ try{state=ISA.encode(selected,raw)}
+ catch(e){
+   if(!e.key)throw e;
+   state=null;$('arg-'+e.key).setAttribute('aria-invalid','true');
+   $('result').hidden=$('summary').hidden=true;
+   $('invalid').hidden=$('bad').hidden=false;
+   $('invalid').textContent=e.message;
+   $('hex').textContent=$('binaryWord').textContent=$('digits').textContent=$('fields').textContent=$('asm').textContent='';return
+ }
+ $('invalid').hidden=$('bad').hidden=true;$('result').hidden=$('summary').hidden=false;
+ const e=state;
+ $('asm').textContent=e.op.toLowerCase();
+ e.args.forEach((a,j)=>{
+  $('asm').appendChild(document.createTextNode(!j?' ':j===2&&'LSK'.includes(d.kind)?'(':', '));
+  $('asm').appendChild(el('span','tone '+roleFor(ISA.keys(d)[j]),a))
+ });
+ if('LSK'.includes(d.kind))$('asm').appendChild(document.createTextNode(')'));
+ $('meaning').textContent=meaning(e);$('hex').textContent=e.hex;$('binaryWord').textContent=e.bin;
+ const warnings=[];
+ if(e.v.rd===0)warnings.push('x0 恒为 0，写回会被忽略。');
+ if('BJ'.includes(d.kind)&&e.v.imm%4!==0)warnings.push('此偏移可以编码，但若跳转发生，目标不满足纯 RV32I 的 4 字节对齐要求。');
+ if(warnings.length){$('warn').hidden=false;$('warn').textContent=warnings.join(' ')}
+ layout(e);highlight();showCompare()
+}
+function toast(s){
+ $('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400);
+}
+async function copy(text,msg){
+ if(!text)return;
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch{}
+ if(!ok){
+   const parent=document.querySelector('dialog[open]')||document.body;
+   const t=el('textarea');t.value=text;t.style.cssText='position:fixed;left:0;top:0;opacity:0;height:2px;width:2px';parent.appendChild(t);t.focus();t.select();
+   try{ok=document.execCommand('copy')}catch{}
+   t.remove()
+ }
+ if(!ok){$('manualText').value=text;$('manual').showModal();$('manualText').select();return}
+ if($('program').open)$('status').textContent=msg;else toast(msg)
+}
+function load(){
+ try{const e=ISA.fromText($('incoming').value);$('importDialog').close();setWord(e)}
+ catch(err){$('pasteError').textContent=err.message;$('pasteError').hidden=false}
+}
+function list(){
+ $('count').textContent=program.length;
+ $('copyList').disabled=$('download').disabled=!program.length;
+ const area=$('listContent');area.textContent='';
+ if(!program.length){area.appendChild(el('p','empty','清单为空。可以添加当前指令，也可以从示例程序开始。'));return}
+ const table=el('table','table');
+ table.innerHTML='<thead><tr><th>字节地址</th><th>汇编指令</th><th>HEX</th><th></th></tr></thead>';
+ const tbody=el('tbody');
+ program.forEach((e,j)=>{
+   const tr=el('tr'),a=el('td'),link=el('button','linkcode',e.asm);
+   link.onclick=()=>{$('program').close();setWord(e)};
+   a.appendChild(link);tr.append(el('td','',ISA.hex(j*4,4)),a,el('td','',e.hex));
+   const cell=el('td');
+   for(const [text,title,action] of [['复制','复制 HEX',0],['↑','上移',-1],['↓','下移',1],['删除','删除',2]]){
+    const b=el('button','plain',text);b.title=title;b.setAttribute('aria-label',title+'第 '+(j+1)+' 条');
+    b.disabled=action===-1&&j===0||action===1&&j===program.length-1;
+    b.onclick=()=>{
+      if(action===0){copy(e.hex,'已复制 '+e.hex);return}
+      if(action===2)program.splice(j,1);else [program[j],program[j+action]]=[program[j+action],program[j]];
+      $('status').textContent='地址已重新排列。如有相对跳转，请检查偏移量。';list()
+    };cell.appendChild(b)
+   }
+   tr.appendChild(cell);tbody.appendChild(tr)
+ });table.appendChild(tbody);area.appendChild(table)
+}
+function bind(){
+ $('op').onchange=()=>drawForm($('op').value);
+ $('fmt').onchange=()=>drawForm(fmtFirst[$('fmt').value]);
+ $('sample').onchange=()=>{setWord(ISA.fromText($('sample').value));$('sample').selectedIndex=0};
+ $('resetBtn').onclick=()=>{compare=null;regs={rd:'x3',rs1:'x1',rs2:'x2',pred:'iorw',succ:'iorw'};ims={A:'5',H:'1',L:'4',K:'0',S:'4',B:'8',U:'0x12345',J:'16'};drawForm('ADD')};
+ $('pin').onclick=()=>{compare=compare?null:state;showCompare()};
+ $('copyBin').onclick=()=>state&&copy(state.bin,'已复制连续的 32 位二进制');
+ $('copyHex').onclick=()=>state&&copy(state.hex,'已复制 '+state.hex);
+ $('copyAsm').onclick=()=>state&&copy(state.asm,'已复制汇编指令');
+ $('importBtn').onclick=()=>{$('pasteError').hidden=true;$('incoming').value='';$('importDialog').showModal();$('incoming').focus()};
+ $('incoming').onkeydown=e=>{if(e.key==='Enter')load()};
+ $('quick').onclick=e=>{if(e.target.tagName==='BUTTON'){$('incoming').value=e.target.textContent;$('pasteError').hidden=true;$('incoming').focus()}};
+ $('readBtn').onclick=load;$('helpBtn').onclick=()=>$('help').showModal();
+ for(const b of document.querySelectorAll('[data-dismiss]'))b.onclick=()=>b.closest('dialog').close();
+ $('append').onclick=()=>{if(!state)return;program.push(state);$('count').textContent=program.length;toast('已加入清单　'+ISA.hex(4*(program.length-1),4)+'　'+state.hex)};
+ $('programBtn').onclick=()=>{list();$('status').textContent='';$('program').showModal()};
+ $('copyList').onclick=()=>copy(program.map((e,i)=>ISA.hex(i*4)+'\t'+e.hex).join('\r\n'),'已复制两列数据，分别为地址和机器码。');
+ $('loadDemo').onclick=()=>{program.push(...demo.map(s=>ISA.fromText(s)));list();$('status').textContent='已追加 4 条指令。顺序执行后 x3 = 12，x4 = 24。';$('listContent').scrollTop=$('listContent').scrollHeight};
+ $('download').onclick=()=>{
+    const data=program.map(r=>r.hex.slice(2)).join('\r\n')+'\r\n';
+    const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+    const link=el('a');link.href=url;link.download='rv32i_words.txt';$('program').appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)
+ }
+}
+fillMenus();bind();drawForm('ADD');
+
+</script></body></html>
