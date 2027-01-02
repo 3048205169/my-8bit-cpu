@@ -334,7 +334,7 @@
           </testData>
         </entry>
       </elementAttributes>
-      <pos x="1220" y="-160"/>
+      <pos x="1760" y="-380"/>
     </visualElement>
     <visualElement>
       <elementName>Instruction_Fields_32bit.dig</elementName>
@@ -802,7 +802,7 @@
           </testData>
         </entry>
       </elementAttributes>
-      <pos x="580" y="-200"/>
+      <pos x="920" y="-380"/>
     </visualElement>
     <visualElement>
       <elementName>Out</elementName>
@@ -1099,6 +1099,48 @@
         </entry>
       </elementAttributes>
       <pos x="1520" y="-380"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Testcase</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>CPU_SRL_SRA26</string>
+        </entry>
+        <entry>
+          <string>Testdata</string>
+          <testData>
+            <dataString>Prog_Mode Prog_Address Prog_Data Prog_WE Run RESET CLK Phase Fetch_EN Exec_EN Blocked PC_Value IR_Value RS1_Value RS2_Value ALU_B_Sel ALU_B_Value ALU_sel ALU_Result RF_WE
+0 0 0 0 0 1 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000000 0xFEF00093 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000004 0x02300113 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000008 0x0020D1B3 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x0000000C 0x4020D233 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000010 0x404182B3 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000014 0x4022D333 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x00000018 0x000353B3 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+1 0x0000001C 0x00000000 1 0 0 C 0 0 0 0 0 X X X X X X X 0
+0 0 0 0 1 0 0 0 1 0 0 0 X X X X X X X 0
+0 0 0 0 1 0 C 1 0 1 0 0x00000004 0xFEF00093 0x00000000 X 1 0xFFFFFFEF 0 0xFFFFFFEF 1
+0 0 0 0 1 0 C 0 1 0 0 0x00000004 0xFEF00093 0x00000000 X 1 0xFFFFFFEF 0 0xFFFFFFEF 0
+0 0 0 0 1 0 C 1 0 1 0 0x00000008 0x02300113 0x00000000 X 1 0x00000023 0 0x00000023 1
+0 0 0 0 1 0 C 0 1 0 0 0x00000008 0x02300113 0x00000000 X 1 0x00000023 0 0x00000023 0
+0 0 0 0 1 0 C 1 0 1 0 0x0000000C 0x0020D1B3 0xFFFFFFEF 0x00000023 0 0x00000023 6 0x1FFFFFFD 1
+0 0 0 0 1 0 C 0 1 0 0 0x0000000C 0x0020D1B3 0xFFFFFFEF 0x00000023 0 0x00000023 6 0x1FFFFFFD 0
+0 0 0 0 1 0 C 1 0 1 0 0x00000010 0x4020D233 0xFFFFFFEF 0x00000023 0 0x00000023 7 0xFFFFFFFD 1
+0 0 0 0 1 0 C 0 1 0 0 0x00000010 0x4020D233 0xFFFFFFEF 0x00000023 0 0x00000023 7 0xFFFFFFFD 0
+0 0 0 0 1 0 C 1 0 1 0 0x00000014 0x404182B3 0x1FFFFFFD 0xFFFFFFFD 0 0xFFFFFFFD 1 0x20000000 1
+0 0 0 0 1 0 C 0 1 0 0 0x00000014 0x404182B3 0x1FFFFFFD 0xFFFFFFFD 0 0xFFFFFFFD 1 0x20000000 0
+0 0 0 0 1 0 C 1 0 1 0 0x00000018 0x4022D333 0x20000000 0x00000023 0 0x00000023 7 0x04000000 1
+0 0 0 0 1 0 C 0 1 0 0 0x00000018 0x4022D333 0x20000000 0x00000023 0 0x00000023 7 0x04000000 0
+0 0 0 0 1 0 C 1 0 1 0 0x0000001C 0x000353B3 0x04000000 0x00000000 0 0x00000000 6 0x04000000 1
+0 0 0 0 1 0 C 0 1 0 0 0x0000001C 0x000353B3 0x04000000 0x00000000 0 0x00000000 6 0x04000000 0
+0 0 0 0 1 0 C 1 0 0 1 0x00000020 0 0 0 0 0 0 0 0
+0 0 0 0 1 0 C 1 0 0 1 0x00000020 0 0 0 0 0 0 0 0</dataString>
+          </testData>
+        </entry>
+      </elementAttributes>
+      <pos x="2000" y="-380"/>
     </visualElement>
   </visualElements>
   <wires>
