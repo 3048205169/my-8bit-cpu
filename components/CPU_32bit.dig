@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <circuit>
   <version>2</version>
-  <attributes/>
+  <attributes>
+    <entry>
+      <string>romContent</string>
+      <romList>
+        <roms/>
+      </romList>
+    </entry>
+    <entry>
+      <string>preloadProgram</string>
+      <boolean>true</boolean>
+    </entry>
+    <entry>
+      <string>preloadProgramFile</string>
+      <file>E:\Digital\Data\expr_103.hex</file>
+    </entry>
+  </attributes>
   <visualElements>
     <visualElement>
       <elementName>In</elementName>
@@ -546,7 +561,7 @@
       <pos x="3200" y="1380"/>
     </visualElement>
     <visualElement>
-      <elementName>Register_File_32x32bit.dig</elementName>
+      <elementName>RF_Fast.dig</elementName>
       <elementAttributes/>
       <pos x="2480" y="-220"/>
     </visualElement>
