@@ -114,7 +114,7 @@
       <pos x="560" y="400"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="1000" y="320"/>
     </visualElement>

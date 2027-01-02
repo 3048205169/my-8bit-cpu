@@ -138,7 +138,7 @@
       <pos x="1880" y="340"/>
     </visualElement>
     <visualElement>
-      <elementName>Memory_Controller_v1.dig</elementName>
+      <elementName>Memory_Controller.dig</elementName>
       <elementAttributes/>
       <pos x="1380" y="-20"/>
     </visualElement>
@@ -473,7 +473,7 @@
       <pos x="3200" y="100"/>
     </visualElement>
     <visualElement>
-      <elementName>Instruction_Decoder_v1.dig</elementName>
+      <elementName>Instruction_Decoder.dig</elementName>
       <elementAttributes/>
       <pos x="2420" y="420"/>
     </visualElement>
@@ -546,7 +546,7 @@
       <pos x="3200" y="1380"/>
     </visualElement>
     <visualElement>
-      <elementName>Register_File_32x32bit_v1.dig</elementName>
+      <elementName>Register_File_32x32bit.dig</elementName>
       <elementAttributes/>
       <pos x="2480" y="-220"/>
     </visualElement>
@@ -681,7 +681,7 @@
       <pos x="3200" y="1480"/>
     </visualElement>
     <visualElement>
-      <elementName>Control_FSM_v1.dig</elementName>
+      <elementName>Control_FSM.dig</elementName>
       <elementAttributes/>
       <pos x="340" y="700"/>
     </visualElement>

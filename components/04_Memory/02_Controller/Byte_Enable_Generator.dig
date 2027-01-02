@@ -83,7 +83,7 @@
       <pos x="1600" y="120"/>
     </visualElement>
     <visualElement>
-      <elementName>Decoder_2to4_v1.dig</elementName>
+      <elementName>Decoder_2to4.dig</elementName>
       <elementAttributes/>
       <pos x="540" y="120"/>
     </visualElement>

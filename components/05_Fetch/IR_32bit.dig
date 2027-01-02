@@ -15,7 +15,7 @@
   </attributes>
   <visualElements>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="440" y="180"/>
     </visualElement>

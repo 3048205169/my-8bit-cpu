@@ -71,22 +71,22 @@
       <pos x="1060" y="400"/>
     </visualElement>
     <visualElement>
-      <elementName>regster_8bit_v1.dig</elementName>
+      <elementName>regster_8bit.dig</elementName>
       <elementAttributes/>
       <pos x="640" y="260"/>
     </visualElement>
     <visualElement>
-      <elementName>regster_8bit_v1.dig</elementName>
+      <elementName>regster_8bit.dig</elementName>
       <elementAttributes/>
       <pos x="640" y="380"/>
     </visualElement>
     <visualElement>
-      <elementName>regster_8bit_v1.dig</elementName>
+      <elementName>regster_8bit.dig</elementName>
       <elementAttributes/>
       <pos x="640" y="500"/>
     </visualElement>
     <visualElement>
-      <elementName>regster_8bit_v1.dig</elementName>
+      <elementName>regster_8bit.dig</elementName>
       <elementAttributes/>
       <pos x="640" y="620"/>
     </visualElement>

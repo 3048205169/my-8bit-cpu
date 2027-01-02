@@ -552,7 +552,7 @@
       <pos x="1240" y="360"/>
     </visualElement>
     <visualElement>
-      <elementName>Register_File_4x8bit_v1.dig</elementName>
+      <elementName>Register_File_4x8bit.dig</elementName>
       <elementAttributes>
         <entry>
           <string>Label</string>

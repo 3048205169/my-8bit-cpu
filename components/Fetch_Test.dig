@@ -158,7 +158,7 @@
       <pos x="1880" y="340"/>
     </visualElement>
     <visualElement>
-      <elementName>Memory_Controller_v1.dig</elementName>
+      <elementName>Memory_Controller.dig</elementName>
       <elementAttributes/>
       <pos x="1380" y="-20"/>
     </visualElement>

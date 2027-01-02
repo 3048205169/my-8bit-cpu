@@ -15,17 +15,17 @@
   </attributes>
   <visualElements>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-840"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="660"/>
     </visualElement>
     <visualElement>
-      <elementName>Decoder_5to32_v1.dig</elementName>
+      <elementName>Decoder_5to32.dig</elementName>
       <elementAttributes/>
       <pos x="200" y="360"/>
     </visualElement>
@@ -712,7 +712,7 @@
       <pos x="740" y="-820"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-740"/>
     </visualElement>
@@ -774,7 +774,7 @@
       <pos x="740" y="-720"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-640"/>
     </visualElement>
@@ -856,7 +856,7 @@
       <pos x="1600" y="1020"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-540"/>
     </visualElement>
@@ -938,7 +938,7 @@
       <pos x="1600" y="1040"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-440"/>
     </visualElement>
@@ -1000,7 +1000,7 @@
       <pos x="740" y="-420"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-340"/>
     </visualElement>
@@ -1062,7 +1062,7 @@
       <pos x="740" y="-320"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-240"/>
     </visualElement>
@@ -1124,7 +1124,7 @@
       <pos x="740" y="-220"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-140"/>
     </visualElement>
@@ -1186,7 +1186,7 @@
       <pos x="740" y="-120"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="-40"/>
     </visualElement>
@@ -1248,7 +1248,7 @@
       <pos x="740" y="-20"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="60"/>
     </visualElement>
@@ -1310,7 +1310,7 @@
       <pos x="740" y="80"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="160"/>
     </visualElement>
@@ -1412,7 +1412,7 @@
       <pos x="1600" y="1600"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="260"/>
     </visualElement>
@@ -1474,7 +1474,7 @@
       <pos x="740" y="280"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="360"/>
     </visualElement>
@@ -1536,7 +1536,7 @@
       <pos x="740" y="380"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="460"/>
     </visualElement>
@@ -1598,7 +1598,7 @@
       <pos x="740" y="480"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="560"/>
     </visualElement>
@@ -1660,7 +1660,7 @@
       <pos x="740" y="580"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="2160"/>
     </visualElement>
@@ -1722,7 +1722,7 @@
       <pos x="1060" y="2180"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="760"/>
     </visualElement>
@@ -1784,7 +1784,7 @@
       <pos x="1060" y="780"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="860"/>
     </visualElement>
@@ -1846,7 +1846,7 @@
       <pos x="1060" y="880"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="960"/>
     </visualElement>
@@ -1908,7 +1908,7 @@
       <pos x="1060" y="980"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1060"/>
     </visualElement>
@@ -1970,7 +1970,7 @@
       <pos x="1060" y="1080"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1160"/>
     </visualElement>
@@ -2032,7 +2032,7 @@
       <pos x="1060" y="1180"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1260"/>
     </visualElement>
@@ -2094,7 +2094,7 @@
       <pos x="1060" y="1280"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1360"/>
     </visualElement>
@@ -2156,7 +2156,7 @@
       <pos x="1060" y="1380"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1460"/>
     </visualElement>
@@ -2218,7 +2218,7 @@
       <pos x="1060" y="1480"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1560"/>
     </visualElement>
@@ -2280,7 +2280,7 @@
       <pos x="1060" y="1580"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1660"/>
     </visualElement>
@@ -2342,7 +2342,7 @@
       <pos x="1060" y="1680"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1760"/>
     </visualElement>
@@ -2394,7 +2394,7 @@
       <pos x="740" y="1820"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1860"/>
     </visualElement>
@@ -2456,7 +2456,7 @@
       <pos x="1060" y="1880"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1960"/>
     </visualElement>
@@ -2518,7 +2518,7 @@
       <pos x="1060" y="1980"/>
     </visualElement>
     <visualElement>
-      <elementName>register_32bit_v2.dig</elementName>
+      <elementName>register_32bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="2060"/>
     </visualElement>

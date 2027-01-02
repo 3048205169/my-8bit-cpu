@@ -109,7 +109,7 @@
       <pos x="1080" y="280"/>
     </visualElement>
     <visualElement>
-      <elementName>register_4bit_v2.dig</elementName>
+      <elementName>register_4bit.dig</elementName>
       <elementAttributes/>
       <pos x="720" y="260"/>
     </visualElement>

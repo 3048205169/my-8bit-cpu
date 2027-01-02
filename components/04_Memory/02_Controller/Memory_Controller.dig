@@ -15,17 +15,17 @@
   </attributes>
   <visualElements>
     <visualElement>
-      <elementName>Memory_Address_Mapping_v1.dig</elementName>
+      <elementName>Memory_Address_Mapping.dig</elementName>
       <elementAttributes/>
       <pos x="500" y="220"/>
     </visualElement>
     <visualElement>
-      <elementName>Byte_Enable_Generator_v1.dig</elementName>
+      <elementName>Byte_Enable_Generator.dig</elementName>
       <elementAttributes/>
       <pos x="920" y="400"/>
     </visualElement>
     <visualElement>
-      <elementName>Write_Data_Alignment_v1.dig</elementName>
+      <elementName>Write_Data_Alignment.dig</elementName>
       <elementAttributes/>
       <pos x="920" y="520"/>
     </visualElement>
@@ -35,12 +35,12 @@
       <pos x="1500" y="220"/>
     </visualElement>
     <visualElement>
-      <elementName>Read_Data_Alignment_v1.dig</elementName>
+      <elementName>Read_Data_Alignment.dig</elementName>
       <elementAttributes/>
       <pos x="1640" y="660"/>
     </visualElement>
     <visualElement>
-      <elementName>Data_Extraction_Extension_v1.dig</elementName>
+      <elementName>Data_Extraction_Extension.dig</elementName>
       <elementAttributes/>
       <pos x="1860" y="800"/>
     </visualElement>
